@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 480">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#44249d"/><stop offset=".38" stop-color="#ee5293"/><stop offset=".68" stop-color="#ff996d"/><stop offset="1" stop-color="#6739a6"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5a2"/><stop offset="1" stop-color="#ff746b"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+<pattern id="rooms" width="100" height="78" patternUnits="userSpaceOnUse"><rect width="100" height="78" fill="#28134d"/><path fill="#fa607f" d="M5 10h52v40H5z"/><path fill="#ffb57e" d="M9 10h17v40H9zm29 0h8v40h-8z"/><path fill="#130f35" d="M65 6h28v72H65z"/><circle cx="87" cy="38" r="2" fill="#ffbb99"/><path stroke="#120f30" stroke-width="4" d="M0 49h100M15 49v29m31 0V49M80 49v29"/><path stroke="#ff82be" stroke-width="2" d="M0 1h100"/></pattern>
+<path id="leaf" d="M0 0Q41-58 110-24L80-23l-13 9 5-10-14 11 3-10-17 13 4-10-19 15 3-8Z"/>
+<g id="palm" fill="#130f30"><path d="M0 0Q-18 159 14 356h-21Q-31 160-4 0Z"/>
+<use xlink:href="#leaf"/><use xlink:href="#leaf" transform="rotate(36)"/><use xlink:href="#leaf" transform="rotate(74) scale(.8)"/><use xlink:href="#leaf" transform="rotate(-36) scale(.8)"/><use xlink:href="#leaf" transform="scale(-1 1)"/><use xlink:href="#leaf" transform="scale(-1 1) rotate(45)"/><use xlink:href="#leaf" transform="scale(-1 1) rotate(80) scale(.8)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v480H0z"/>
+<circle cx="362" cy="219" r="132" fill="url(#sun)"/>
+<path stroke="#f55c8a" stroke-width="5" d="M228 211h269m-267 17h267m-270 19h270m-270 23h270"/>
+<path fill="#73337e" d="M0 303h210v-63h31v52h36v-28h18v37h28v-76h9v-9h15v9h7v77h68v-48h18v-14h20v48h340v192H0Z"/>
+<use xlink:href="#palm" transform="translate(390 260) scale(.4)"/><use xlink:href="#palm" transform="translate(243 176) scale(.8) rotate(-8)"/>
+<path fill="#160f31" d="M0 415L800 374v106H0z"/>
+<g transform="matrix(1 -.22 0 1 437 275)"><path fill="url(#rooms)" d="M0 0h400v156H0z"/><path stroke="#150f33" stroke-width="19" d="M-14 -7h410"/><path stroke="#57f7ff" stroke-width="4" d="M-14 -8h410M0 78h400"/></g>
+<path fill="#1c103c" d="M437 268l-84 30v117l84 16z"/><path stroke="#ff6bbe" stroke-width="5" d="M437 268l-92 30"/>
+<path stroke="#211034" stroke-width="18" d="M553 100v358"/>
+<g transform="translate(557 147) rotate(-10)" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="900">
+<rect x="-131" y="-75" width="262" height="150" rx="22" fill="#251243" stroke="#180e38" stroke-width="13"/>
+<rect x="-131" y="-75" width="262" height="150" rx="22" fill="none" stroke="#ff659a" stroke-width="5"/>
+<g id="letters"><text y="1" font-size="80" fill="#ff9bbb" font-style="italic" letter-spacing="-5">VICE</text><text x="9" y="56" font-size="52" letter-spacing="15" fill="#65ffff">BNB</text></g>
+<use xlink:href="#letters" filter="url(#glow)"/></g>
+<use xlink:href="#palm" transform="translate(735 57) scale(1.3) rotate(-6)"/>
+<use xlink:href="#palm" transform="translate(116 79) scale(1.4)"/>
+<path fill="#100e20" d="M0 420l180-26 80 38 142 6 120 30 278-44v56H0z"/>
+</svg>
