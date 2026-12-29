@@ -2,11 +2,17 @@
 const github = 'https://github.com/braindancelive/';
 const api = 'https://api.github.com/';
 const snapshot = [
+  ['aVIary','aVIary Personal','GTA VI mod manager fork with custom GitHub watchlists, local imports and rollback. Build from source using the personal-mod-library branch.'],
+  ['ESO-patch','Equipment Stats Overhaul','Dark Arisen compatibility build of Equipment Stats Overhaul 2.9.2 for base-game equipment.'],
+  ['mayday-survival-island-ultrawide','Mayday: The Survival Island','32:9 ultrawide and HUD fix. Extract the ZIP and follow the installation guide.'],
   ['vicebnb','ViceBnB','Manage vacation rentals from your phone with Leonida Local.'],
   ['Moses-Courtesy-Ride','Moses Courtesy Ride','Find a fresh Sanchez by the tires after dropping off a car at Moses.'],
   ['vsif-vise-fork-larp','VISF for VISE (18+)','Native VISE adaptation of VISF for LARP, based on FrouDump’s port.']
 ];
 const releases = {
+  'aVIary': {tag:'Fork · Source',branch:'personal-mod-library',files:[]},
+  'ESO-patch': {tag:'Patch',files:['https://raw.githubusercontent.com/braindancelive/ESO-patch/main/ESO_2.9.2_Dark_Arisen_BaseGame_Compat.zip']},
+  'mayday-survival-island-ultrawide': {tag:'Ultrawide',files:[github+'mayday-survival-island-ultrawide/archive/refs/heads/main.zip']},
   "vicebnb": {
     "tag": "v0.3.0",
     "files": [
@@ -26,7 +32,10 @@ const releases = {
     ]
   }
 };
-const known = snapshot.map(([name,title,description]) => ({name,title,description,...releases[name]}));
+function byTitle(a,b) {
+  return Number(b.name === 'vicebnb') - Number(a.name === 'vicebnb') || a.title.localeCompare(b.title);
+}
+const known = snapshot.map(([name,title,description]) => ({name,title,description,...releases[name]})).sort(byTitle);
 const grid = document.querySelector('#mods');
 const summary = document.querySelector('#summary');
 const query = document.querySelector('#query');
@@ -58,7 +67,13 @@ function render() {
     if (mod.tag) title.append(element('span',mod.tag,'tag'));
     info.append(title,element('p',mod.description));
     const links = element('div',null,'links');
-    links.append(link('Source',url),link('Releases',url+'/releases'));
+    if (mod.branch) {
+      links.append(link('View fork',url+'/tree/'+mod.branch));
+    } else if (mod.files?.some(file => !file.includes('/releases/download/'))) {
+      links.append(link(mod.name === 'ESO-patch' ? 'Repository' : 'Install guide',url+'#readme'));
+    } else {
+      links.append(link('Source',url),link('Releases',url+'/releases'));
+    }
     for (const file of mod.files || []) {
       links.append(link(mod.files.length === 1 ? 'Download ZIP' : decodeURIComponent(file.split('/').pop()),file));
     }
@@ -79,11 +94,15 @@ async function refresh() {
     repos.push(...batch);
     if (batch.length < 100) break;
   }
-  const eligible = repos.filter(r => !r.fork && !r.archived && r.topics?.includes('braindance-mod'));
-  eligible.sort((a,b) => Number(b.name === 'vicebnb') - Number(a.name === 'vicebnb') || a.name.localeCompare(b.name));
+  const eligible = repos.filter(r => !r.archived && !r.disabled && (
+    known.some(m => m.name === r.name) ||
+    r.topics?.some(topic => ['braindance-mod','game-mod','gta6-mod','gta-vi-mod','mod-manager','ultrawide-fix'].includes(topic))
+  ));
+
   const next = await Promise.all(eligible.map(async r => {
     const prior = known.find(m => m.name === r.name);
     const mod = prior ? {...prior} : {name:r.name,title:r.name,description:r.description};
+    if (prior && !prior.files.some(file => file.includes("/releases/download/"))) return mod;
     try {
       const release = await get('repos/braindancelive/'+r.name+'/releases/latest');
       const files = release.assets.map(a => a.browser_download_url)
@@ -91,7 +110,7 @@ async function refresh() {
       return {...mod,tag:release.tag_name,files};
     } catch { return {...mod,partial:true}; }
   }));
-  mods = next;
+  mods = next.sort(byTitle);
   state = next.some(m => m.partial) ? 'Some releases unverified' : 'Live archive';
   render();
 }
